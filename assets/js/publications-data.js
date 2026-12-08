@@ -8,14 +8,7 @@ const publications = [
     title: "Fate of Peroxy Radical Drives Isoprene Photochemistry in Amazonian Convective Outflows",
     journal: "Submitted manuscript",
     year: 2026,
-    status: "under review",
-    link: ""
-  },
-  {
-    authors: "Nidhi Tripathi, Andrea Pozzer, Rolf Sander, Sergey Gromov, Bianca Krumm, Nijing Wang, Achim Edtbauer, Akima Ringsdorf, Clara Nussbaumer, Philip Holzbeck, Joseph Byron, Antonia Hartmann, Linda Ort, Florian Obersteiner, Hartwig Harder, Horst Fischer, Joachim Curtius, Jos Lelieveld, Jonathan Williams",
-    title: "Convective transport amplifies tropical upper-tropospheric oxidation through VOC-NO synergy",
-    journal: "Submitted manuscript",
-    year: 2026,
+    submitted: "Dec 2026",
     status: "under review",
     link: ""
   },
@@ -24,7 +17,17 @@ const publications = [
     title: "New Particle Formation in the Tropical Upper Troposphere: A Comparison of Continental and Oceanic Conditions",
     journal: "Submitted manuscript",
     year: 2026,
+    submitted: "Dec 2026",
     nidhiFirstAuthor: false,
+    status: "under review",
+    link: ""
+  },
+  {
+    authors: "Nidhi Tripathi, Andrea Pozzer, Rolf Sander, Sergey Gromov, Bianca Krumm, Nijing Wang, Achim Edtbauer, Akima Ringsdorf, Clara Nussbaumer, Philip Holzbeck, Joseph Byron, Antonia Hartmann, Linda Ort, Florian Obersteiner, Hartwig Harder, Horst Fischer, Joachim Curtius, Jos Lelieveld, Jonathan Williams",
+    title: "Convective transport amplifies tropical upper-tropospheric oxidation through VOC-NO synergy",
+    journal: "Submitted manuscript",
+    year: 2026,
+    submitted: "Oct 2026",
     status: "under review",
     link: ""
   },

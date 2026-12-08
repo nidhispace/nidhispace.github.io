@@ -484,7 +484,7 @@
           <div class="pub-authors">${authorsHTML(p, terms, expanded.has(p.ord) || terms.some(t => t.length > 1 && p.authors.toLowerCase().includes(t.toLowerCase()) && p.authors.split(/,\s*/).slice(0, 6).join(', ').toLowerCase().indexOf(t.toLowerCase()) < 0))}</div>
           <div class="pub-meta">
             <span class="pub-type ${p.ptype === 'Peer-reviewed article' ? 't-peer' : ''}">${p.ptype}</span>
-            <span class="pub-journal">${hl(p.journal, terms)}</span><span class="pub-yr">(${p.year})</span>
+            <span class="pub-journal">${hl(p.journal, terms)}</span><span class="pub-yr">(${p.ur && p.submitted ? 'submitted ' + p.submitted : p.year})</span>
             ${JIF[p.venue] ? `<span class="pub-if" title="Journal Impact Factor ${IF_YEAR} (Clarivate JCR) of ${esc(p.venue)}">IF ${JIF[p.venue].toFixed(1)}</span>` : ''}
             ${p.ur ? '<span class="pub-ur-badge"><i class="bi bi-hourglass-split"></i> Under review</span>' : ''}
             ${p.pos === 1 ? '<span class="pub-first-badge">First author</span>' : (!p.pos ? '<span class="pub-pos" title="The author list is shortened (et al.), so her position is unknown and the paper is left out of the position filters">Position not listed</span>' : `<span class="pub-pos" title="Nidhi Tripathi is author number ${p.pos}">Author ${p.pos} of ${p.nAuth}${p.etal ? '+' : ''}</span>`)}
