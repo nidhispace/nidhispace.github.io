@@ -3,6 +3,16 @@
 // status: "under review" marks a submitted, not yet accepted paper.
 const publications = [
   // status: "under review" = submitted, not yet accepted. When accepted: delete the status line (and add link/journal details).
+  // status: "in preparation" = not yet submitted. When submitted: change to "under review" and set "submitted" to the real month.
+  {
+    authors: "Nidhi Tripathi, Anna Martin, Nijing Wang, Philipp Joppe, Achim Edtbauer, Akima Ringsdorf, Bianca Krumm, Joseph Byron, Jos Lelieveld, Joachim Curtius, Andrea Pozzer, Jonathan Williams",
+    title: "Vertical distribution of Oceanic and Continental Trace Gases into the Upper Troposphere during the CAFE-Pacific Campaign",
+    journal: "Manuscript in preparation",
+    year: 2027,
+    submitted: "Jan 2027",
+    status: "in preparation",
+    link: ""
+  },
   {
     authors: "Nidhi Tripathi, Zhensen Zheng, Matthias Kohl, Douglas Russell, Martin Heinritzi, Philip Holzbeck, Clara Nussbaumer, Lisa J. Beck, Achim Edtbauer, Antonia Hartmann, Bianca Krumm, Monica Martinez, Carolina Monteiro, Linda Ort, Florian Obersteiner, Sarah Richter, Akima Ringsdorf, Sreedev Sreekumar, Anywhere Tsokankunku, Nijing Wang, Marcel Zauner-Wieczorek, Horst Fischer, Armin Hansel, Hartwig Harder, Luiz A. T. Machado, Jos Lelieveld, Jonathan Williams, Andrea Pozzer, Joachim Curtius",
     title: "Fate of Peroxy Radical Drives Isoprene Photochemistry in Amazonian Convective Outflows",

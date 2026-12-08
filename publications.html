@@ -354,7 +354,7 @@
     // Nidhi's position in the author list (1 = first author). Papers whose list is cut off with "et al." can set nidhiPosition: n by hand; otherwise null.
     const authorPos = a => { const k = a.split(/,\s*/).findIndex(n => /Nidhi Tripathi/.test(n)); return k < 0 ? null : k + 1; };
     const typeOf = p => p.type || (/Discussions/i.test(p.journal) ? 'Preprint / discussion paper' : /^A review on/i.test(p.title) ? 'Review article' : 'Peer-reviewed article');
-    const ranked = publications.map((p, i) => ({ ...p, i, ptype: typeOf(p), ur: p.status === 'under review', venue: venue(p.journal), pos: p.nidhiPosition || authorPos(p.authors), etal: /et\.?\s*al/i.test(p.authors), nAuth: p.authors.split(/,\s*/).filter(n => n && !/^et\.?\s*al\.?$/i.test(n)).length }))
+    const ranked = publications.map((p, i) => ({ ...p, i, ptype: typeOf(p), ur: p.status === 'under review' || p.status === 'in preparation', prep: p.status === 'in preparation', venue: venue(p.journal), pos: p.nidhiPosition || authorPos(p.authors), etal: /et\.?\s*al/i.test(p.authors), nAuth: p.authors.split(/,\s*/).filter(n => n && !/^et\.?\s*al\.?$/i.test(n)).length }))
       .sort((a, b) => a.year - b.year || b.i - a.i);
     // numbers (#1 = oldest) are given to published papers only; papers under review get the next numbers once accepted
     const pubd = ranked.filter(p => !p.ur);
@@ -363,6 +363,8 @@
     const urList = ranked.filter(p => p.ur).sort((a, b) => b.i - a.i);   // oldest array position = newest paper = highest order
     urList.forEach((p, k) => { p.num = null; p.ord = total + k + 1; });
     const nUR = urList.length;
+    // 'N under review · M in preparation' for a list of papers
+    const pending = L => { const q = L.filter(p => p.prep).length, r = L.filter(p => p.ur).length - q; return [r ? r + ' under review' : '', q ? q + ' in preparation' : ''].filter(Boolean).join(' · '); };
 
     // Journal Impact Factor (Clarivate JCR), keyed by the canonical journal name above.
     // Only add a number here after checking it in JCR; journals without an entry simply show no badge.
@@ -381,7 +383,7 @@
     const years = [...new Set(ranked.map(p => p.year))].sort((a, b) => b - a);
     const pyears = pubd.map(p => p.year);
     document.getElementById('stTotal').textContent = total;
-    if (nUR) document.querySelector('#stTotal + span').insertAdjacentHTML('afterend', '<em class="st-ur">+' + nUR + ' under review</em>');
+    if (nUR) document.querySelector('#stTotal + span').insertAdjacentHTML('afterend', '<em class="st-ur">+' + pending(urList).replace(' · ', ' · +') + '</em>');
     document.getElementById('stFirst').textContent = pubd.filter(p => p.pos === 1).length;
     document.getElementById('stTop5').textContent = pubd.filter(p => p.pos && p.pos <= 5).length;
     document.getElementById('stJournals').textContent = new Set(pubd.map(p => p.venue)).size;
@@ -404,7 +406,7 @@
       if (state.type && p.ptype !== state.type) return false;
       if (!ignoreYear && state.year !== 'all' && p.year !== +state.year) return false;
       if (state.q) {
-        const hay = (p.title + ' ' + p.authors + ' ' + p.journal + ' ' + p.venue + ' ' + p.year + ' ' + (p.ur ? 'under review submitted' : '')).toLowerCase();
+        const hay = (p.title + ' ' + p.authors + ' ' + p.journal + ' ' + p.venue + ' ' + p.year + ' ' + (p.ur ? (p.prep ? 'in preparation' : 'under review submitted') : '')).toLowerCase();
         if (!state.q.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false;
       }
       return true;
@@ -427,7 +429,7 @@
     function buildChart() {
       const base = ranked.filter(p => matches(p, true));
       const yrs = [...years].sort((a, b) => a - b);
-      const data = yrs.map(y => { const L = base.filter(p => p.year === y); const P = L.filter(p => !p.ur); return { y, n: P.length, u: L.length - P.length, f: P.filter(p => p.pos === 1).length }; });
+      const data = yrs.map(y => { const L = base.filter(p => p.year === y); const P = L.filter(p => !p.ur); return { y, n: P.length, u: L.length - P.length, pl: pending(L), f: P.filter(p => p.pos === 1).length }; });
       const maxN = Math.max(1, ...data.map(d => d.n + d.u));
       const step = [1, 2, 5, 10, 20].find(s => maxN / s <= 4);
       const top = Math.ceil(maxN / step) * step;
@@ -435,8 +437,8 @@
       for (let v = 0; v <= top; v += step) grid += `<div style="bottom:${v / top * 100}%"><span>${v}</span></div>`;
       const cols = data.map(d => {
         const h = (d.n + d.u) / top * 100;
-        const tip = `<b>${d.y}</b><br>${d.n} ${d.n === 1 ? 'paper' : 'papers'}${d.f ? '<br>' + d.f + ' first-authored' : ''}${d.u ? '<br>' + d.u + ' under review' : ''}`;
-        return `<button type="button" class="pc-col ${String(state.year) === String(d.y) ? 'sel' : ''}" data-y="${d.y}" aria-pressed="${String(state.year) === String(d.y)}" aria-label="${d.y}: ${d.n} papers, ${d.f} first-authored${d.u ? ', ' + d.u + ' under review' : ''}. Click to filter.">
+        const tip = `<b>${d.y}</b><br>${d.n} ${d.n === 1 ? 'paper' : 'papers'}${d.f ? '<br>' + d.f + ' first-authored' : ''}${d.u ? '<br>' + d.pl : ''}`;
+        return `<button type="button" class="pc-col ${String(state.year) === String(d.y) ? 'sel' : ''}" data-y="${d.y}" aria-pressed="${String(state.year) === String(d.y)}" aria-label="${d.y}: ${d.n} papers, ${d.f} first-authored${d.u ? ', ' + d.pl : ''}. Click to filter.">
           <span class="pc-tip">${tip}</span>
           <span class="pc-barwrap"><span class="pc-n" style="bottom:calc(${h}% + 3px)">${d.n + d.u || ''}</span>
             <span class="pc-bar" style="height:${h}%"><span class="urseg" style="flex:${d.u}"></span><span class="rest" style="flex:${d.n - d.f}"></span><span class="first" style="flex:${d.f}"></span></span></span>
@@ -478,15 +480,15 @@
     const expanded = new Set();
     function cardHTML(p, terms) {
       return `<article class="pub ${p.pos === 1 ? 'first' : ''} ${p.ur ? 'ur' : ''}" id="pub-${p.ord}">
-        <div class="pub-num" title="${p.ur ? 'Under review: it gets number ' + (total + 1) + ' once published' : 'Publication #' + p.num + ' of ' + total}">${p.ur ? '<i class="bi bi-hourglass-split"></i>' : p.num}</div>
+        <div class="pub-num" title="${p.ur ? (p.prep ? 'In preparation' : 'Under review') + ': it gets number ' + (total + 1) + ' once published' : 'Publication #' + p.num + ' of ' + total}">${p.ur ? '<i class="bi bi-hourglass-split"></i>' : p.num}</div>
         <div class="pub-main">
           <div class="pub-title">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${hl(p.title, terms)}</a>` : hl(p.title, terms)}</div>
           <div class="pub-authors">${authorsHTML(p, terms, expanded.has(p.ord) || terms.some(t => t.length > 1 && p.authors.toLowerCase().includes(t.toLowerCase()) && p.authors.split(/,\s*/).slice(0, 6).join(', ').toLowerCase().indexOf(t.toLowerCase()) < 0))}</div>
           <div class="pub-meta">
             <span class="pub-type ${p.ptype === 'Peer-reviewed article' ? 't-peer' : ''}">${p.ptype}</span>
-            <span class="pub-journal">${hl(p.journal, terms)}</span><span class="pub-yr">(${p.ur && p.submitted ? 'submitted ' + p.submitted : p.year})</span>
+            <span class="pub-journal">${hl(p.journal, terms)}</span><span class="pub-yr">(${p.ur && p.submitted ? (p.prep ? 'to be submitted ' : 'submitted ') + p.submitted : p.year})</span>
             ${JIF[p.venue] ? `<span class="pub-if" title="Journal Impact Factor ${IF_YEAR} (Clarivate JCR) of ${esc(p.venue)}">IF ${JIF[p.venue].toFixed(1)}</span>` : ''}
-            ${p.ur ? '<span class="pub-ur-badge"><i class="bi bi-hourglass-split"></i> Under review</span>' : ''}
+            ${p.ur ? `<span class="pub-ur-badge"><i class="bi bi-hourglass-split"></i> ${p.prep ? 'In preparation' : 'Under review'}</span>` : ''}
             ${p.pos === 1 ? '<span class="pub-first-badge">First author</span>' : (!p.pos ? '<span class="pub-pos" title="The author list is shortened (et al.), so her position is unknown and the paper is left out of the position filters">Position not listed</span>' : `<span class="pub-pos" title="Nidhi Tripathi is author number ${p.pos}">Author ${p.pos} of ${p.nAuth}${p.etal ? '+' : ''}</span>`)}
             ${p.ur ? '' : `<span class="pub-actions">
               <button type="button" class="pub-cite" data-cite="${p.num}" title="Copy a plain-text citation"><i class="bi bi-clipboard"></i> Cite</button>
@@ -506,7 +508,7 @@
         if (p.year !== lastYear) {
           lastYear = p.year;
           const yl = list.filter(x => x.year === p.year), n = yl.filter(x => !x.ur).length, u = yl.length - n;
-          const lab = [n ? n + (n === 1 ? ' paper' : ' papers') : '', u ? u + ' under review' : ''].filter(Boolean).join(' · ');
+          const lab = [n ? n + (n === 1 ? ' paper' : ' papers') : '', u ? pending(yl) : ''].filter(Boolean).join(' · ');
           html += `<div class="pub-year-head">${p.year}<span>${lab}</span></div>`;
         }
         html += cardHTML(p, terms);
@@ -514,7 +516,7 @@
       $('pubsList').innerHTML = html || '<div class="pub-empty"><i class="bi bi-search"></i> No publications match these filters. <button type="button" class="pub-more" id="emptyReset">Reset filters</button></div>';
       document.querySelectorAll('ol.conf-list li').forEach(li => { li.hidden = !!state.type && li.dataset.type !== state.type; });
       const filtered = state.q || state.year !== 'all' || state.pos !== 'any' || state.journal || state.type;
-      $('pubCount').innerHTML = filtered ? `Showing <b>${list.length}</b> of <b>${ranked.length}</b> entries` : `<b>${total}</b> publications${nUR ? ` (+${nUR} under review)` : ''}, numbered from oldest (#1) to newest (#${total})`;
+      $('pubCount').innerHTML = filtered ? `Showing <b>${list.length}</b> of <b>${ranked.length}</b> entries` : `<b>${total}</b> publications${nUR ? ` (+${pending(urList).replace(' · ', ', +')})` : ''}, numbered from oldest (#1) to newest (#${total})`;
       $('ifNote').hidden = !Object.keys(JIF).length;
       document.querySelector('.pt-search').classList.toggle('has-text', !!$('pubSearch').value);
     }
