@@ -6,7 +6,7 @@ const publications = [
   {
     authors: "Nidhi Tripathi, Andrea Pozzer, Rolf Sander, Sergey Gromov, Bianca Krumm, Nijing Wang, Achim Edtbauer, Akima Ringsdorf, Clara Nussbaumer, Philip Holzbeck, Joseph Byron, Antonia Hartmann, Linda Ort, Florian Obersteiner, Hartwig Harder, Horst Fischer, Joachim Curtius, Jos Lelieveld, Jonathan Williams",
     title: "Convective transport amplifies tropical upper-tropospheric oxidation through VOC-NO synergy",
-    journal: "Environmental Science & Technology",
+    journal: "Submitted manuscript",
     year: 2026,
     status: "under review",
     link: ""
