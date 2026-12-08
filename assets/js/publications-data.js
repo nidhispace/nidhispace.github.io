@@ -12,6 +12,15 @@ const publications = [
     link: ""
   },
   {
+    authors: "Lennart Notni, Joachim Curtius, Martin Heinritzi, Nidhi Tripathi, Lisa J. Beck, Mira Pöhlker, Philip Holzbeck, Bianca Krumm, Lianet Hernández Pardo, Thomas Klimach, Konstantinos Barmpounis, Achim Edtbauer, Bruna A. Holanda, Philipp Joppe, Timo Keber, Hannah Klebach, Ovid O. Krüger, Martinez Monica, Sarah Richter, Akima Ringsdorf, Mario Simon, Sreedev Sreekumar, Tsokankunku Anywhere, Nijing Wang, Marcel Zauner-Wieczorek, Meinrat O. Andreae, Hartwig Harder, Dirceu L. Herdies, Luiz A. T. Machado, Christopher Pöhlker, Ulrich Pöschl, Jonathan Williams, Jos Lelieveld",
+    title: "New Particle Formation in the Tropical Upper Troposphere: A Comparison of Continental and Oceanic Conditions",
+    journal: "Submitted manuscript",
+    year: 2026,
+    nidhiFirstAuthor: false,
+    status: "under review",
+    link: ""
+  },
+  {
     authors: "Carolina Nelson, Simone Andersen, Linda Ort, Clara Nussbaumer, Horst Fischer, Achim Edtbauer, Nijing Wang, Nidhi Tripathi, Akima Ringsdorf, Jonathan Williams, Mira Pöhlker, Thomas Klimach, Jos Lelieveld, Ulrich Pöschl, John N. Crowley",
     title: "Peroxyacetyl nitrate (PAN) and peroxyacetic acid (PAA) over mainland and coastal Australia and the Indo-Pacific warm pool",
     journal: "Environmental Science: Atmospheres",
