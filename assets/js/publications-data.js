@@ -12,7 +12,7 @@ const publications = [
     link: ""
   },
   {
-    authors: "Lennart Notni, Joachim Curtius, Martin Heinritzi, Nidhi Tripathi, Lisa J. Beck, Mira Pöhlker, Philip Holzbeck, Bianca Krumm, Lianet Hernández Pardo, Thomas Klimach, Konstantinos Barmpounis, Achim Edtbauer, Bruna A. Holanda, Philipp Joppe, Timo Keber, Hannah Klebach, Ovid O. Krüger, Martinez Monica, Sarah Richter, Akima Ringsdorf, Mario Simon, Sreedev Sreekumar, Tsokankunku Anywhere, Nijing Wang, Marcel Zauner-Wieczorek, Meinrat O. Andreae, Hartwig Harder, Dirceu L. Herdies, Luiz A. T. Machado, Christopher Pöhlker, Ulrich Pöschl, Jonathan Williams, Jos Lelieveld",
+    authors: "Lennart Notni, Nidhi Tripathi, Joachim Curtius, Martin Heinritzi, Lisa J. Beck, Mira Pöhlker, Philip Holzbeck, Bianca Krumm, Lianet Hernández Pardo, Thomas Klimach, Konstantinos Barmpounis, Achim Edtbauer, Bruna A. Holanda, Philipp Joppe, Timo Keber, Hannah Klebach, Ovid O. Krüger, Martinez Monica, Sarah Richter, Akima Ringsdorf, Mario Simon, Sreedev Sreekumar, Tsokankunku Anywhere, Nijing Wang, Marcel Zauner-Wieczorek, Meinrat O. Andreae, Hartwig Harder, Dirceu L. Herdies, Luiz A. T. Machado, Christopher Pöhlker, Ulrich Pöschl, Jonathan Williams, Jos Lelieveld",
     title: "New Particle Formation in the Tropical Upper Troposphere: A Comparison of Continental and Oceanic Conditions",
     journal: "Submitted manuscript",
     year: 2026,
