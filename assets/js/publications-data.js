@@ -23,14 +23,14 @@ const publications = [
     link: ""
   },
   {
-    authors: "Lennart Notni, Nidhi Tripathi, Joachim Curtius, Martin Heinritzi, Lisa J. Beck, Mira Pöhlker, Philip Holzbeck, Bianca Krumm, Lianet Hernández Pardo, Thomas Klimach, Konstantinos Barmpounis, Achim Edtbauer, Bruna A. Holanda, Philipp Joppe, Timo Keber, Hannah Klebach, Ovid O. Krüger, Martinez Monica, Sarah Richter, Akima Ringsdorf, Mario Simon, Sreedev Sreekumar, Tsokankunku Anywhere, Nijing Wang, Marcel Zauner-Wieczorek, Meinrat O. Andreae, Hartwig Harder, Dirceu L. Herdies, Luiz A. T. Machado, Christopher Pöhlker, Ulrich Pöschl, Jonathan Williams, Jos Lelieveld",
+    authors: "Lennart Notni, Nidhi Tripathi, Martin Heinritzi, Lisa J. Beck, Mira L. Pöhlker, Philip Holzbeck, Bianca E. Krumm, Lianet Hernández Pardo, Thomas Klimach, Konstantinos Barmpounis, Achim Edtbauer, Bruna A. Holanda, Philipp Joppe, Timo Keber, Hannah Klebach, Ovid O. Krüger, Monica Martinez, Sarah Richter, Akima Ringsdorf, Mario Simon, Sreedev Sreekumar, Anywhere Tsokankunku, Nijing Wang, Marcel Zauner-Wieczorek, Meinrat O. Andreae, Hartwig Harder, Dirceu L. Herdies, Luiz A. T. Machado, Christopher Pöhlker, Ulrich Pöschl, Jonathan Williams, Jos Lelieveld, Joachim Curtius",
     title: "New Particle Formation in the Tropical Upper Troposphere: A Comparison of Continental and Oceanic Conditions",
-    journal: "Submitted manuscript",
+    journal: "EGUsphere [preprint]",
     year: 2026,
     submitted: "Dec 2026",
     nidhiFirstAuthor: false,
     status: "under review",
-    link: ""
+    link: "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7554/"
   },
   {
     authors: "Nidhi Tripathi, Andrea Pozzer, Rolf Sander, Sergey Gromov, Bianca Krumm, Nijing Wang, Achim Edtbauer, Akima Ringsdorf, Clara Nussbaumer, Philip Holzbeck, Joseph Byron, Antonia Hartmann, Linda Ort, Florian Obersteiner, Hartwig Harder, Horst Fischer, Joachim Curtius, Jos Lelieveld, Jonathan Williams",
